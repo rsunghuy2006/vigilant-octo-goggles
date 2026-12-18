@@ -10,4 +10,4 @@ export const firebaseConfig = {
 };
 
 // Firebase 콘솔 → 프로젝트 설정 → 클라우드 메시징 → 웹 푸시 인증서 → 키 쌍
-export const vapidKey = '';
+export const vapidKey = 'BE25TrpSCL2utKjRVeCbJEDavzKiA-pN7CbTgdDytBO4ANlIslmVVM68I15aCS0rUcyFGOrRy5YZy0Pcyo5ZzfI';
