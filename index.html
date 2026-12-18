@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI·디지털헬스 브리프</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9ecf1;--ink:#111;--mute:#5b625e;--em:#1b2a4e;--emd:#24407a;--pk:#ffd6e0;--line:#e3e7ef;--soft:#f2f4f9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--emd)}button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header{background:var(--em);color:#fff;padding:18px 16px 0}
+.top{max-width:760px;margin:auto;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:900 clamp(26px,6vw,38px)/1.05 "Schibsted Grotesk","Noto Sans KR",sans-serif;margin:0;letter-spacing:-.02em}
+.upd{font-size:13px;opacity:.9}
+nav{max-width:760px;margin:14px auto 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;border:0;background:transparent;color:#fff;padding:10px 14px;min-height:44px;font-weight:700;border-radius:12px 12px 0 0;opacity:.85}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+
+main{max-width:760px;margin:auto;padding:14px 16px 32px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chips button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips button.kw[aria-pressed=true]{background:var(--pk);color:#8a1739;border-color:#f3a5b9}
+.bar{display:flex;align-items:center;justify-content:space-between;margin:12px 0 10px;gap:8px}
+.bar b{font-size:14px;color:var(--mute);font-weight:500}
+.nb{display:flex;gap:8px}
+.nb button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;line-height:1}
+.nb button:disabled{opacity:.3}
+.deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:start;border:1.5px solid #dde1e8;box-shadow:0 1px 3px rgba(27,42,78,.06);border-radius:18px;padding:20px 18px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:62vh}
+.card>*{width:100%;max-width:560px}
+.card>:first-child{margin-top:auto}
+.card.cover{border-top:5px solid var(--em)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--emd)}
+.tag.fu{background:var(--pk);color:#8a1739}
+.tag.hl{background:var(--ink);color:#fff}
+.card h2{font:800 clamp(21px,4.8vw,27px)/1.25 "Schibsted Grotesk","Noto Sans KR",sans-serif;margin:0;letter-spacing:-.01em}
+.card.cover h2{font-size:clamp(26px,6vw,34px)}
+.card p{margin:0}
+.why{background:var(--soft);border-radius:12px;padding:12px 14px}
+.why b,.lk b{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+ol.pts{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.lk ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lk a{display:flex;gap:8px;align-items:baseline;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+.lk a span{font-size:12px;color:var(--mute);flex:none;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.lk a:hover{text-decoration:underline}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+.foot small{color:var(--mute);font-size:13px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--em);width:20px;border-radius:4px}
+.empty{padding:40px 16px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:18px;background:#fff}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>AI·디지털헬스 브리프</h1>
+    <div class="upd" id="upd"></div>
+  </div>
+  <nav role="tablist" id="tabs">
+    <button role="tab" data-t="daily">일간</button>
+    <button role="tab" data-t="weekly">주간</button>
+    <button role="tab" data-t="monthly">월간</button>
+    <button role="tab" data-t="outlook">전망</button>
+    <button role="tab" data-t="saved">관심</button>
+  </nav>
+</header>
+<main>
+  <div class="chips" id="chips"></div>
+  <div class="bar"><b id="pos"></b><div class="nb"><button id="prev" aria-label="이전 카드">‹</button><button id="next" aria-label="다음 카드">›</button></div></div>
+  <div class="deck" id="deck" tabindex="0" aria-label="카드 목록"></div>
+  <div class="dots" id="dots"></div>
+  <p class="note" id="note"></p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const TABS={daily:'일간',weekly:'주간',monthly:'월간',outlook:'전망',saved:'관심'};
+let issues=[],keywords=[],tab='daily',sel={},kwSel='',loaded=false;
+
+function list(cat){return issues.filter(i=>i.cat===cat).sort((a,b)=>(b.key||'').localeCompare(a.key||''))}
+function text(c){return [c.title,c.summary,c.why,c.followup,...(c.tags||[]),...(c.points||[])].join(' ').toLowerCase()}
+function hits(c,kw){
+  if(c.cover)return false;
+  const words=kw?[kw]:keywords;
+  if(!kw&&c.match)return true;
+  const t=text(c);
+  return words.some(w=>w&&t.includes(String(w).toLowerCase()));
+}
+function cardHTML(c,iss,showIssue){
+  const tags=(c.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')
+    +(c.followup?`<span class="tag fu">팔로우업</span>`:'')+(c.match?`<span class="tag hl">관심 주제</span>`:'');
+  const pts=c.points?.length?`<ol class="pts">${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:'';
+  const links=(c.links||[]).filter(l=>safe(l.url));
+  const lk=links.length?`<div class="lk"><b>원문 읽기</b><ul>${links.map(l=>`<li><a href="${esc(safe(l.url))}" target="_blank" rel="noopener"><span>${esc(l.type||'기사')}</span>${esc(l.title||l.url)}</a></li>`).join('')}</ul></div>`:'';
+  const src=showIssue?`${TABS[iss.cat]||''} · ${iss.label||''}`:(c.source||iss.label||'');
+  return `<article class="${c.cover?'card cover':'card'}">
+    ${tags?`<div class="tags">${tags}</div>`:''}
+    <h2>${esc(c.title)}</h2>
+    ${c.summary?`<p>${esc(c.summary)}</p>`:''}
+    ${pts}
+    ${c.followup?`<div class="why"><b>지난 소식 이후</b>${esc(c.followup)}</div>`:''}
+    ${c.why?`<div class="why"><b>${iss.cat==='outlook'?'근거':'왜 중요한가'}</b>${esc(c.why)}</div>`:''}
+    ${lk}
+    <div class="foot"><small>${esc(src)}</small></div>
+  </article>`;
+}
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  const deck=$('deck');
+  if(!loaded){$('chips').innerHTML='';deck.innerHTML='<div class="empty">불러오는 중…</div>';sync();return}
+  if(tab==='saved'){
+    $('chips').innerHTML=keywords.length?[`<button class="kw" aria-pressed="${!kwSel}" data-kw="">전체</button>`,...keywords.map(k=>`<button class="kw" aria-pressed="${k===kwSel}" data-kw="${esc(k)}">${esc(k)}</button>`)].join(''):'';
+    const found=[];
+    [...issues].sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')).forEach(iss=>(iss.cards||[]).forEach(c=>{if(hits(c,kwSel))found.push([c,iss])}));
+    deck.innerHTML=found.length?found.map(([c,iss])=>cardHTML(c,iss,true)).join('')
+      :`<div class="empty">${keywords.length?'관심 키워드에 맞는 카드가 아직 없어요.':'아직 관심 키워드가 없어요.<br>Claude 채팅에서 “관심 키워드에 ○○ 추가해 줘”라고 말하면, 그 키워드가 들어간 카드가 여기에 모이고 새 소식이 나오면 알림이 가요.'}</div>`;
+  }else{
+    const l=list(tab);
+    if(!sel[tab]||!l.find(i=>i.id===sel[tab]))sel[tab]=l[0]?.id;
+    $('chips').innerHTML=l.map(i=>`<button aria-pressed="${i.id===sel[tab]}" data-iss="${esc(i.id)}">${esc(i.label||i.key)}</button>`).join('');
+    const iss=l.find(i=>i.id===sel[tab]);
+    deck.innerHTML=iss?(iss.cards||[]).map(c=>cardHTML(c,iss,false)).join(''):`<div class="empty">${TABS[tab]} 내용이 아직 없어요. 다음 업데이트 때 채워져요.</div>`;
+  }
+  deck.scrollLeft=0;
+  sync();
+}
+function cards(){return [...$('deck').querySelectorAll('.card')]}
+function idx(){const d=$('deck');return d.clientWidth?Math.round(d.scrollLeft/(d.clientWidth+12)):0}
+function sync(){
+  const n=cards().length,i=Math.min(idx(),Math.max(n-1,0));
+  $('pos').textContent=n?`${i+1} / ${n}`:'';
+  $('prev').disabled=i<=0;$('next').disabled=i>=n-1;
+  $('dots').innerHTML=n>1&&n<=20?Array.from({length:n},(_,k)=>`<i class="${k===i?'on':''}"></i>`).join(''):'';
+}
+function go(d){const c=cards(),i=Math.max(0,Math.min(c.length-1,idx()+d));c[i]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})}
+function setTab(t){if(!TABS[t])t='daily';tab=t;if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);render()}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(tab==='saved')kwSel=b.dataset.kw;else sel[tab]=b.dataset.iss;render()});
+$('prev').addEventListener('click',()=>go(-1));
+$('next').addEventListener('click',()=>go(1));
+$('deck').addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+$('deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+document.addEventListener('keydown',e=>{if(e.target===document.body){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}});
+addEventListener('hashchange',()=>setTab(location.hash.slice(1)));
+addEventListener('resize',()=>sync());
+
+setTab(location.hash.slice(1)||'daily');
+const bust='?v='+Date.now();
+Promise.all([
+  fetch('issues.json'+bust).then(r=>{if(!r.ok)throw 0;return r.json()}),
+  fetch('interests.json'+bust).then(r=>r.ok?r.json():{}).catch(()=>({}))
+]).then(([a,b])=>{
+  issues=a.issues||[];
+  keywords=(b.keywords||[]).map(k=>typeof k==='string'?k:k.keyword).filter(Boolean);
+  const up=issues.map(i=>i.updated||'').sort().pop();
+  $('upd').textContent=up?`업데이트 ${up}`:'';
+}).catch(()=>{$('note').textContent='내용을 불러오지 못했어요. 잠시 후 새로고침해 주세요.'})
+.finally(()=>{loaded=true;render()});
+}
+</script>
+</body>
+</html>
