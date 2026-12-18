@@ -56,6 +56,11 @@ ol.pts{margin:0;padding-left:1.3em;display:grid;gap:8px}
 .lk a:hover{text-decoration:underline}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
 .foot small{color:var(--mute);font-size:13px}
+.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.like{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;display:flex;gap:6px;align-items:center}
+.like[aria-pressed=true]{background:var(--pk);border-color:#f3a5b9;color:#8a1739}
+.bell{font-size:13px;font-weight:700;color:var(--emd);text-decoration:none;padding:8px 10px;min-height:44px;display:flex;align-items:center;border-radius:999px}
+.bell:hover{text-decoration:underline}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--em);width:20px;border-radius:4px}
@@ -92,6 +97,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safe=u=>/^https:\/\//.test(u||'')?u:'';
 const TABS={daily:'일간',weekly:'주간',monthly:'월간',outlook:'전망',saved:'관심'};
 let issues=[],keywords=[],tab='daily',sel={},kwSel='',loaded=false;
+const REPO='https://github.com/rsunghuy2006/vigilant-octo-goggles';
+const LS='brief-likes';
+let likes={};try{likes=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){likes={}}
+function saveLikes(){try{localStorage.setItem(LS,JSON.stringify(likes))}catch(e){}}
+const cid=(c,iss,i)=>c.id||(iss.id+'-'+i);
+function bellURL(c,id){
+  const kw=(c.tags||[]).filter(t=>!/^(한국|글로벌|논문|투자|규제|단기|중기|확인)/.test(t))[0]||c.title;
+  const body=`이 카드의 후속 소식과 비슷한 중요 소식이 나오면 알려 주세요.\n\n카드: ${c.title}\n카드 id: ${id}\n추천 키워드: ${kw}\n\n(키워드를 바꾸고 싶으면 위 줄을 고쳐서 제출하세요.)`;
+  return `${REPO}/issues/new?title=${encodeURIComponent('관심: '+c.title)}&body=${encodeURIComponent(body)}`;
+}
 
 function list(cat){return issues.filter(i=>i.cat===cat).sort((a,b)=>(b.key||'').localeCompare(a.key||''))}
 function text(c){return [c.title,c.summary,c.why,c.followup,...(c.tags||[]),...(c.points||[])].join(' ').toLowerCase()}
@@ -102,7 +117,8 @@ function hits(c,kw){
   const t=text(c);
   return words.some(w=>w&&t.includes(String(w).toLowerCase()));
 }
-function cardHTML(c,iss,showIssue){
+function cardHTML(c,iss,showIssue,i){
+  const id=cid(c,iss,i),on=!!likes[id];
   const tags=(c.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')
     +(c.followup?`<span class="tag fu">팔로우업</span>`:'')+(c.match?`<span class="tag hl">관심 주제</span>`:'');
   const pts=c.points?.length?`<ol class="pts">${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:'';
@@ -117,7 +133,8 @@ function cardHTML(c,iss,showIssue){
     ${c.followup?`<div class="why"><b>지난 소식 이후</b>${esc(c.followup)}</div>`:''}
     ${c.why?`<div class="why"><b>${iss.cat==='outlook'?'근거':'왜 중요한가'}</b>${esc(c.why)}</div>`:''}
     ${lk}
-    <div class="foot"><small>${esc(src)}</small></div>
+    <div class="foot"><small>${esc(src)}</small>
+    ${c.cover?'':`<div class="acts">${on?`<a class="bell" href="${esc(bellURL(c,id))}" target="_blank" rel="noopener">🔔 알림 받기</a>`:''}<button class="like" aria-pressed="${on}" data-like="${esc(id)}">${on?'♥ 관심':'♡ 관심'}</button></div>`}</div>
   </article>`;
 }
 function render(){
@@ -126,16 +143,22 @@ function render(){
   if(!loaded){$('chips').innerHTML='';deck.innerHTML='<div class="empty">불러오는 중…</div>';sync();return}
   if(tab==='saved'){
     $('chips').innerHTML=keywords.length?[`<button class="kw" aria-pressed="${!kwSel}" data-kw="">전체</button>`,...keywords.map(k=>`<button class="kw" aria-pressed="${k===kwSel}" data-kw="${esc(k)}">${esc(k)}</button>`)].join(''):'';
-    const found=[];
-    [...issues].sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')).forEach(iss=>(iss.cards||[]).forEach(c=>{if(hits(c,kwSel))found.push([c,iss])}));
-    deck.innerHTML=found.length?found.map(([c,iss])=>cardHTML(c,iss,true)).join('')
-      :`<div class="empty">${keywords.length?'관심 키워드에 맞는 카드가 아직 없어요.':'아직 관심 키워드가 없어요.<br>Claude 채팅에서 “관심 키워드에 ○○ 추가해 줘”라고 말하면, 그 키워드가 들어간 카드가 여기에 모이고 새 소식이 나오면 알림이 가요.'}</div>`;
+    const found=[],liked=[];
+    [...issues].sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')).forEach(iss=>(iss.cards||[]).forEach((c,i)=>{
+      const id=cid(c,iss,i);
+      if(!kwSel&&likes[id])liked.push([c,iss,i,likes[id].at||'']);
+      else if(hits(c,kwSel))found.push([c,iss,i]);
+    }));
+    liked.sort((a,b)=>b[3].localeCompare(a[3]));
+    const all=[...liked,...found];
+    deck.innerHTML=all.length?all.map(([c,iss,i])=>cardHTML(c,iss,true,i)).join('')
+      :`<div class="empty">아직 관심 카드가 없어요.<br>카드 아래 ♡ 관심을 누르면 여기에 모여요.<br>후속 소식 알림까지 받으려면 ♥ 옆의 🔔 알림 받기를 눌러 주세요.</div>`;
   }else{
     const l=list(tab);
     if(!sel[tab]||!l.find(i=>i.id===sel[tab]))sel[tab]=l[0]?.id;
     $('chips').innerHTML=l.map(i=>`<button aria-pressed="${i.id===sel[tab]}" data-iss="${esc(i.id)}">${esc(i.label||i.key)}</button>`).join('');
     const iss=l.find(i=>i.id===sel[tab]);
-    deck.innerHTML=iss?(iss.cards||[]).map(c=>cardHTML(c,iss,false)).join(''):`<div class="empty">${TABS[tab]} 내용이 아직 없어요. 다음 업데이트 때 채워져요.</div>`;
+    deck.innerHTML=iss?(iss.cards||[]).map((c,i)=>cardHTML(c,iss,false,i)).join(''):`<div class="empty">${TABS[tab]} 내용이 아직 없어요. 다음 업데이트 때 채워져요.</div>`;
   }
   deck.scrollLeft=0;
   sync();
@@ -158,6 +181,13 @@ $('next').addEventListener('click',()=>go(1));
 $('deck').addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
 $('deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
 document.addEventListener('keydown',e=>{if(e.target===document.body){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}});
+$('deck').addEventListener('click',e=>{
+  const b=e.target.closest('[data-like]');if(!b)return;
+  const id=b.dataset.like,on=!likes[id];
+  if(on)likes[id]={at:new Date().toISOString()};else delete likes[id];
+  saveLikes();
+  const x=$('deck').scrollLeft;render();$('deck').scrollLeft=x;sync();
+});
 addEventListener('hashchange',()=>setTab(location.hash.slice(1)));
 addEventListener('resize',()=>sync());
 
