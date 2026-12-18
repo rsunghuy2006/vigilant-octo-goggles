@@ -2,24 +2,34 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1b2a4e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="헬스 브리프">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>AI·디지털헬스 브리프</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#e9ecf1;--ink:#111;--mute:#5b625e;--em:#1b2a4e;--emd:#24407a;--pk:#ffd6e0;--line:#e3e7ef;--soft:#f2f4f9}
+:root{color-scheme:light;--bg:#e9ecf1;--ink:#111;--mute:#5b625e;--em:#1b2a4e;--emd:#24407a;--pk:#ffd6e0;--line:#e3e7ef;--soft:#f2f4f9;--err:#b3261e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--emd)}button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--em);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-header{background:var(--em);color:#fff;padding:18px 16px 0}
-.top{max-width:760px;margin:auto;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:var(--em);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 0}
+.top{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 h1{font:900 clamp(26px,6vw,38px)/1.05 "Schibsted Grotesk","Noto Sans KR",sans-serif;margin:0;letter-spacing:-.02em}
+.side{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .upd{font-size:13px;opacity:.9}
+.acct{border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;min-height:40px;font-size:14px;font-weight:700}
+.acct[disabled]{opacity:.5;cursor:default}
 nav{max-width:760px;margin:14px auto 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav button{flex:none;border:0;background:transparent;color:#fff;padding:10px 14px;min-height:44px;font-weight:700;border-radius:12px 12px 0 0;opacity:.85}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
@@ -56,23 +66,44 @@ ol.pts{margin:0;padding-left:1.3em;display:grid;gap:8px}
 .lk a:hover{text-decoration:underline}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
 .foot small{color:var(--mute);font-size:13px}
-.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.like{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;display:flex;gap:6px;align-items:center}
+.like{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;display:flex;gap:6px;align-items:center;flex:none}
 .like[aria-pressed=true]{background:var(--pk);border-color:#f3a5b9;color:#8a1739}
-.bell{font-size:13px;font-weight:700;color:var(--emd);text-decoration:none;padding:8px 10px;min-height:44px;display:flex;align-items:center;border-radius:999px}
-.bell:hover{text-decoration:underline}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--em);width:20px;border-radius:4px}
 .empty{padding:40px 16px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:18px;background:#fff}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:calc(100% - 32px);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+dialog{border:0;border-radius:18px;padding:0;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(17,17,17,.45)}
+.dlg{padding:22px 20px;display:grid;gap:14px}
+.dlg h3{margin:0;font:800 22px/1.3 "Schibsted Grotesk","Noto Sans KR",sans-serif}
+.dlg p{margin:0;font-size:14px;color:var(--mute)}
+.dlg label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.dlg input[type=email],.dlg input[type=password]{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--em);background:var(--em);color:#fff;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700}
+.btn.ghost{background:#fff;color:var(--em)}
+.btn.link{border:0;background:transparent;color:var(--emd);padding:10px 4px;text-decoration:underline}
+.msg{font-size:14px;min-height:1.2em}
+.msg.err{color:var(--err)}
+.box{background:var(--soft);border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-size:14px}
+.sw{display:flex!important;grid-template-columns:none;align-items:center;justify-content:space-between;gap:12px;font-weight:500!important;min-height:44px}
+.sw input{width:22px;height:22px;accent-color:var(--em);flex:none}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:transparent;font-size:22px;border-radius:50%}
+dialog{position:fixed}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
     <h1>AI·디지털헬스 브리프</h1>
-    <div class="upd" id="upd"></div>
+    <div class="side">
+      <div class="upd" id="upd"></div>
+      <button class="acct" id="acct" disabled>준비 중</button>
+    </div>
   </div>
   <nav role="tablist" id="tabs">
     <button role="tab" data-t="daily">일간</button>
@@ -89,36 +120,80 @@ ol.pts{margin:0;padding-left:1.3em;display:grid;gap:8px}
   <div class="dots" id="dots"></div>
   <p class="note" id="note"></p>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-{
+<dialog id="dlgLogin">
+  <form class="dlg" id="fLogin" method="dialog">
+    <button type="button" class="x" data-close aria-label="닫기">×</button>
+    <h3>로그인</h3>
+    <p>로그인하면 ♥ 관심이 어느 기기에서든 보이고, 관심 주제의 후속 소식과 업데이트를 휴대폰 알림으로 받을 수 있어요.</p>
+    <label>이메일<input type="email" id="lEmail" autocomplete="email" required></label>
+    <label>비밀번호 (6자 이상)<input type="password" id="lPw" autocomplete="current-password" minlength="6" required></label>
+    <div class="msg" id="lMsg"></div>
+    <div class="row">
+      <button class="btn" type="submit" data-act="in">로그인</button>
+      <button class="btn ghost" type="submit" data-act="up">회원가입</button>
+      <button class="btn link" type="button" id="lReset">비밀번호 재설정</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgMe">
+  <div class="dlg">
+    <button type="button" class="x" data-close aria-label="닫기">×</button>
+    <h3>내 설정</h3>
+    <p id="meEmail"></p>
+    <div class="box">
+      <b>이 기기 알림</b>
+      <div id="pushState"></div>
+      <div class="row"><button class="btn" id="pushOn">이 기기에서 알림 켜기</button></div>
+    </div>
+    <div class="box">
+      <b>어떤 알림을 받을까요?</b>
+      <label class="sw">매주 월요일 주간 브리프 업데이트<input type="checkbox" data-pref="weekly"></label>
+      <label class="sw">매일 아침 일간 브리프 업데이트<input type="checkbox" data-pref="daily"></label>
+      <label class="sw">♥ 관심 주제의 후속·관련 소식<input type="checkbox" data-pref="interest"></label>
+    </div>
+    <div class="row"><button class="btn ghost" id="logout">로그아웃</button></div>
+  </div>
+</dialog>
+
+<script type="module">
+import { firebaseConfig, vapidKey } from './firebase-config.js';
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const safe=u=>/^https:\/\//.test(u||'')?u:'';
 const TABS={daily:'일간',weekly:'주간',monthly:'월간',outlook:'전망',saved:'관심'};
+const GENERIC=/^(한국|국내|글로벌|해외|논문|연구|투자|비즈니스|규제|정책|단기|중기|확인|요약|팔로우업)/;
 let issues=[],keywords=[],tab='daily',sel={},kwSel='',loaded=false;
-const REPO='https://github.com/rsunghuy2006/vigilant-octo-goggles';
-const LS='brief-likes';
-let likes={};try{likes=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){likes={}}
-function saveLikes(){try{localStorage.setItem(LS,JSON.stringify(likes))}catch(e){}}
-const cid=(c,iss,i)=>c.id||(iss.id+'-'+i);
-function bellURL(c,id){
-  const kw=(c.tags||[]).filter(t=>!/^(한국|글로벌|논문|투자|규제|단기|중기|확인)/.test(t))[0]||c.title;
-  const body=`이 카드의 후속 소식과 비슷한 중요 소식이 나오면 알려 주세요.\n\n카드: ${c.title}\n카드 id: ${id}\n추천 키워드: ${kw}\n\n(키워드를 바꾸고 싶으면 위 줄을 고쳐서 제출하세요.)`;
-  return `${REPO}/issues/new?title=${encodeURIComponent('관심: '+c.title)}&body=${encodeURIComponent(body)}`;
-}
 
+/* ---------- 관심(♥) 저장: 로그인 전엔 이 기기, 로그인 후엔 계정 ---------- */
+const LS='brief-likes';
+let localLikes={};try{localLikes=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){localLikes={}}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(localLikes))}catch(e){}};
+let user=null,userLikes={},prefs={weekly:true,daily:false,interest:true},fb=null;
+const likes=()=>user?userLikes:localLikes;
+
+const cid=(c,iss,i)=>c.id||(iss.id+'-'+i);
+function topicsOf(c){
+  if(c.topics?.length)return c.topics.slice(0,4);
+  const t=(c.tags||[]).filter(x=>!GENERIC.test(x));
+  return t.length?t.slice(0,3):[c.title];
+}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* ---------- 화면 ---------- */
 function list(cat){return issues.filter(i=>i.cat===cat).sort((a,b)=>(b.key||'').localeCompare(a.key||''))}
-function text(c){return [c.title,c.summary,c.why,c.followup,...(c.tags||[]),...(c.points||[])].join(' ').toLowerCase()}
+function text(c){return [c.title,c.summary,c.why,c.followup,...(c.tags||[]),...(c.topics||[]),...(c.points||[])].join(' ').toLowerCase()}
 function hits(c,kw){
   if(c.cover)return false;
   const words=kw?[kw]:keywords;
-  if(!kw&&c.match)return true;
   const t=text(c);
   return words.some(w=>w&&t.includes(String(w).toLowerCase()));
 }
 function cardHTML(c,iss,showIssue,i){
-  const id=cid(c,iss,i),on=!!likes[id];
+  const id=cid(c,iss,i),on=!!likes()[id];
   const tags=(c.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')
     +(c.followup?`<span class="tag fu">팔로우업</span>`:'')+(c.match?`<span class="tag hl">관심 주제</span>`:'');
   const pts=c.points?.length?`<ol class="pts">${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:'';
@@ -134,25 +209,25 @@ function cardHTML(c,iss,showIssue,i){
     ${c.why?`<div class="why"><b>${iss.cat==='outlook'?'근거':'왜 중요한가'}</b>${esc(c.why)}</div>`:''}
     ${lk}
     <div class="foot"><small>${esc(src)}</small>
-    ${c.cover?'':`<div class="acts">${on?`<a class="bell" href="${esc(bellURL(c,id))}" target="_blank" rel="noopener">🔔 알림 받기</a>`:''}<button class="like" aria-pressed="${on}" data-like="${esc(id)}">${on?'♥ 관심':'♡ 관심'}</button></div>`}</div>
+    ${c.cover?'':`<button class="like" aria-pressed="${on}" data-like="${esc(id)}">${on?'♥ 관심':'♡ 관심'}</button>`}</div>
   </article>`;
 }
-function render(){
+function render(keep){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
-  const deck=$('deck');
+  const deck=$('deck'),x=deck.scrollLeft;
   if(!loaded){$('chips').innerHTML='';deck.innerHTML='<div class="empty">불러오는 중…</div>';sync();return}
   if(tab==='saved'){
     $('chips').innerHTML=keywords.length?[`<button class="kw" aria-pressed="${!kwSel}" data-kw="">전체</button>`,...keywords.map(k=>`<button class="kw" aria-pressed="${k===kwSel}" data-kw="${esc(k)}">${esc(k)}</button>`)].join(''):'';
-    const found=[],liked=[];
+    const L=likes(),liked=[],found=[];
     [...issues].sort((a,b)=>(b.updated||'').localeCompare(a.updated||'')).forEach(iss=>(iss.cards||[]).forEach((c,i)=>{
       const id=cid(c,iss,i);
-      if(!kwSel&&likes[id])liked.push([c,iss,i,likes[id].at||'']);
-      else if(hits(c,kwSel))found.push([c,iss,i]);
+      if(!kwSel&&L[id])liked.push([c,iss,i,L[id].at||'']);
+      else if(kwSel&&hits(c,kwSel))found.push([c,iss,i]);
     }));
-    liked.sort((a,b)=>b[3].localeCompare(a[3]));
+    liked.sort((a,b)=>String(b[3]).localeCompare(String(a[3])));
     const all=[...liked,...found];
     deck.innerHTML=all.length?all.map(([c,iss,i])=>cardHTML(c,iss,true,i)).join('')
-      :`<div class="empty">아직 관심 카드가 없어요.<br>카드 아래 ♡ 관심을 누르면 여기에 모여요.<br>후속 소식 알림까지 받으려면 ♥ 옆의 🔔 알림 받기를 눌러 주세요.</div>`;
+      :`<div class="empty">아직 관심 카드가 없어요.<br>카드 아래 ♡ 관심을 누르면 여기에 모여요.${user?'':'<br>로그인하면 관심 주제의 후속 소식을 알림으로 받을 수 있어요.'}</div>`;
   }else{
     const l=list(tab);
     if(!sel[tab]||!l.find(i=>i.id===sel[tab]))sel[tab]=l[0]?.id;
@@ -160,7 +235,7 @@ function render(){
     const iss=l.find(i=>i.id===sel[tab]);
     deck.innerHTML=iss?(iss.cards||[]).map((c,i)=>cardHTML(c,iss,false,i)).join(''):`<div class="empty">${TABS[tab]} 내용이 아직 없어요. 다음 업데이트 때 채워져요.</div>`;
   }
-  deck.scrollLeft=0;
+  if(keep){deck.style.scrollBehavior='auto';deck.scrollLeft=x;deck.style.scrollBehavior=''}else deck.scrollLeft=0;
   sync();
 }
 function cards(){return [...$('deck').querySelectorAll('.card')]}
@@ -181,16 +256,29 @@ $('next').addEventListener('click',()=>go(1));
 $('deck').addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
 $('deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
 document.addEventListener('keydown',e=>{if(e.target===document.body){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}});
-$('deck').addEventListener('click',e=>{
-  const b=e.target.closest('[data-like]');if(!b)return;
-  const id=b.dataset.like,on=!likes[id];
-  if(on)likes[id]={at:new Date().toISOString()};else delete likes[id];
-  saveLikes();
-  const x=$('deck').scrollLeft;render();$('deck').scrollLeft=x;sync();
-});
 addEventListener('hashchange',()=>setTab(location.hash.slice(1)));
 addEventListener('resize',()=>sync());
 
+function findCard(id){for(const iss of issues)for(const [i,c] of (iss.cards||[]).entries())if(cid(c,iss,i)===id)return c;return null}
+$('deck').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-like]');if(!b)return;
+  const id=b.dataset.like,on=!likes()[id],c=findCard(id)||{};
+  const entry={at:new Date().toISOString(),title:c.title||'',topics:topicsOf(c)};
+  if(!user){
+    if(on)localLikes[id]=entry;else delete localLikes[id];
+    saveLocal();render(true);
+    if(on&&fb)toast('이 기기에만 저장했어요. 로그인하면 후속 소식 알림을 받을 수 있어요.');
+    return;
+  }
+  if(on)userLikes[id]=entry;else delete userLikes[id];
+  render(true);
+  try{
+    await fb.updateDoc(fb.userRef,{[`likes.${id}`]:on?entry:fb.deleteField()});
+    if(on)toast(prefs.interest?'관심 등록! 관련 소식이 나오면 알려 드릴게요.':'관심 등록! (관심 소식 알림은 내 설정에서 켤 수 있어요)');
+  }catch(err){toast('저장하지 못했어요. 잠시 후 다시 눌러 주세요.')}
+});
+
+/* ---------- 데이터 ---------- */
 setTab(location.hash.slice(1)||'daily');
 const bust='?v='+Date.now();
 Promise.all([
@@ -203,7 +291,115 @@ Promise.all([
   $('upd').textContent=up?`업데이트 ${up}`:'';
 }).catch(()=>{$('note').textContent='내용을 불러오지 못했어요. 잠시 후 새로고침해 주세요.'})
 .finally(()=>{loaded=true;render()});
+
+/* ---------- 로그인 · 알림 (Firebase) ---------- */
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const AUTH_ERR={
+  'auth/invalid-email':'이메일 형식이 올바르지 않아요.',
+  'auth/invalid-credential':'이메일 또는 비밀번호가 맞지 않아요.',
+  'auth/user-not-found':'가입되지 않은 이메일이에요. 회원가입을 눌러 주세요.',
+  'auth/wrong-password':'비밀번호가 맞지 않아요.',
+  'auth/email-already-in-use':'이미 가입된 이메일이에요. 로그인을 눌러 주세요.',
+  'auth/weak-password':'비밀번호는 6자 이상이어야 해요.',
+  'auth/too-many-requests':'시도가 너무 많아요. 잠시 후 다시 해 주세요.',
+  'auth/network-request-failed':'네트워크 연결을 확인해 주세요.',
+  'auth/missing-password':'비밀번호를 입력해 주세요.'
+};
+const authMsg=e=>AUTH_ERR[e?.code]||'문제가 생겼어요. 잠시 후 다시 해 주세요.';
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+
+async function initFirebase(){
+  if(!firebaseConfig)return;
+  const V='10.12.2',B=`https://www.gstatic.com/firebasejs/${V}/`;
+  const [app,auth,fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  const a=app.initializeApp(firebaseConfig);
+  const A=auth.getAuth(a),D=fs.getFirestore(a);
+  fb={A,D,auth,fs,app:a,updateDoc:fs.updateDoc,deleteField:fs.deleteField,userRef:null,unsub:null};
+  $('acct').disabled=false;$('acct').textContent='로그인';
+
+  auth.onAuthStateChanged(A,async u=>{
+    fb.unsub?.();fb.unsub=null;
+    user=u;userLikes={};
+    if(!u){fb.userRef=null;$('acct').textContent='로그인';render(true);return}
+    $('acct').textContent='내 설정';
+    fb.userRef=fs.doc(D,'users',u.uid);
+    try{
+      const snap=await fs.getDoc(fb.userRef);
+      if(!snap.exists())await fs.setDoc(fb.userRef,{email:u.email,created:fs.serverTimestamp(),prefs,likes:{},tokens:[]});
+      // 로그인 전 이 기기에 눌러 둔 ♥를 계정으로 옮김
+      const ids=Object.keys(localLikes);
+      if(ids.length){
+        const upd={};ids.forEach(id=>upd[`likes.${id}`]=localLikes[id]);
+        await fs.updateDoc(fb.userRef,upd);localLikes={};saveLocal();
+      }
+    }catch(e){toast('계정 정보를 불러오지 못했어요.')}
+    fb.unsub=fs.onSnapshot(fb.userRef,s=>{
+      const d=s.data()||{};
+      userLikes=d.likes||{};prefs={...prefs,...(d.prefs||{})};
+      document.querySelectorAll('[data-pref]').forEach(x=>x.checked=!!prefs[x.dataset.pref]);
+      render(true);
+    });
+  });
+
+  $('acct').addEventListener('click',()=>{
+    if(!user){$('lMsg').textContent='';$('lMsg').className='msg';$('dlgLogin').showModal();return}
+    $('meEmail').textContent=`${user.email} 계정으로 로그인했어요.`;
+    pushStateText();$('dlgMe').showModal();
+  });
+  $('fLogin').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const act=e.submitter?.dataset.act||'in',em=$('lEmail').value.trim(),pw=$('lPw').value;
+    $('lMsg').className='msg';$('lMsg').textContent=act==='up'?'가입하는 중…':'로그인하는 중…';
+    try{
+      if(act==='up')await auth.createUserWithEmailAndPassword(A,em,pw);
+      else await auth.signInWithEmailAndPassword(A,em,pw);
+      $('dlgLogin').close();
+      toast(act==='up'?'가입했어요! 오른쪽 위 「내 설정」에서 알림을 켜 주세요.':'로그인했어요.');
+    }catch(err){$('lMsg').className='msg err';$('lMsg').textContent=authMsg(err)}
+  });
+  $('lReset').addEventListener('click',async()=>{
+    const em=$('lEmail').value.trim();
+    if(!em){$('lMsg').className='msg err';$('lMsg').textContent='위에 이메일을 먼저 입력해 주세요.';return}
+    try{await auth.sendPasswordResetEmail(A,em);$('lMsg').className='msg';$('lMsg').textContent='비밀번호 재설정 메일을 보냈어요. 메일함을 확인해 주세요.'}
+    catch(err){$('lMsg').className='msg err';$('lMsg').textContent=authMsg(err)}
+  });
+  $('logout').addEventListener('click',async()=>{await auth.signOut(A);$('dlgMe').close();toast('로그아웃했어요.')});
+  document.querySelectorAll('[data-pref]').forEach(x=>x.addEventListener('change',async()=>{
+    prefs[x.dataset.pref]=x.checked;
+    try{await fs.updateDoc(fb.userRef,{[`prefs.${x.dataset.pref}`]:x.checked})}catch(e){toast('저장하지 못했어요.')}
+  }));
+  $('pushOn').addEventListener('click',enablePush);
 }
+
+function pushStateText(){
+  const el=$('pushState'),btn=$('pushOn');btn.hidden=false;
+  if(isIOS&&!standalone){el.innerHTML='iPhone은 이 사이트를 <b>홈 화면에 추가</b>한 뒤, 홈 화면 아이콘으로 열어야 알림을 받을 수 있어요.<br>Safari 아래 공유 버튼(□↑) → 「홈 화면에 추가」를 누르고, 그 아이콘으로 열어 다시 로그인해 주세요.';btn.hidden=true;return}
+  if(!('Notification' in window)||!('serviceWorker' in navigator)){el.textContent='이 브라우저는 알림을 지원하지 않아요.';btn.hidden=true;return}
+  if(Notification.permission==='granted'){el.textContent='이 기기에서 알림이 켜져 있어요.';btn.textContent='알림 다시 연결';return}
+  if(Notification.permission==='denied'){el.textContent='알림이 차단되어 있어요. 휴대폰 설정 → 알림 → 헬스 브리프에서 허용해 주세요.';btn.hidden=true;return}
+  el.textContent='아직 이 기기에서 알림을 켜지 않았어요.';btn.textContent='이 기기에서 알림 켜기';
+}
+async function enablePush(){
+  const el=$('pushState');
+  try{
+    if(!vapidKey)throw new Error('알림 설정이 아직 끝나지 않았어요.');
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){pushStateText();return}
+    el.textContent='알림을 연결하는 중…';
+    const B='https://www.gstatic.com/firebasejs/10.12.2/';
+    const m=await import(B+'firebase-messaging.js');
+    if(!(await m.isSupported()))throw new Error('이 브라우저는 알림을 지원하지 않아요.');
+    const reg=await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    const token=await m.getToken(m.getMessaging(fb.app),{vapidKey,serviceWorkerRegistration:reg});
+    if(!token)throw new Error('알림 토큰을 받지 못했어요.');
+    await fb.fs.updateDoc(fb.userRef,{tokens:fb.fs.arrayUnion(token),[`devices.${token.slice(-16).replace(/[^\w-]/g,'_')}`]:{ua:navigator.userAgent.slice(0,120),at:new Date().toISOString()}});
+    el.textContent='이 기기에서 알림이 켜졌어요. 업데이트가 올라오면 알려 드릴게요.';
+    toast('알림을 켰어요.');
+  }catch(err){el.textContent=(err&&err.message&&!/^Firebase/.test(err.message))?err.message:'알림을 켜지 못했어요. 잠시 후 다시 해 주세요.'}
+}
+initFirebase().catch(()=>{$('acct').textContent='로그인 불가';});
 </script>
 </body>
 </html>
