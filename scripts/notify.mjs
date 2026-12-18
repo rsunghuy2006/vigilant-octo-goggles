@@ -51,16 +51,16 @@ async function sendTo(uid, tokens, msgs) {
   return ok;
 }
 
-// 테스트: 특정 이메일 계정에만 시험 알림
-if (process.env.TEST_EMAIL) {
-  const snap = await db.collection('users').where('email', '==', process.env.TEST_EMAIL.trim()).get();
-  if (snap.empty) { console.log('그 이메일로 가입한 계정이 없어요.'); process.exit(1); }
+// 테스트: 알림을 켠 모든 기기에 시험 알림 (로그에 개인정보를 남기지 않음)
+if (process.env.TEST === 'true') {
+  const snap = await db.collection('users').get();
+  let n = 0, devices = 0;
   for (const d of snap.docs) {
     const tokens = d.data().tokens || [];
-    console.log(`기기 ${tokens.length}대에 시험 알림`);
-    const n = await sendTo(d.id, tokens, [{ title: 'AI·디지털헬스 브리프', body: '시험 알림이에요. 이 알림이 보이면 설정 완료!', link: SITE, tag: 'test' }]);
-    console.log(`보냄: ${n}`);
+    devices += tokens.length;
+    if (tokens.length) n += await sendTo(d.id, tokens, [{ title: 'AI·디지털헬스 브리프', body: '시험 알림이에요. 이 알림이 보이면 설정 완료!', link: SITE, tag: 'test' }]);
   }
+  console.log(`가입자 ${snap.size}명, 기기 ${devices}대, 보냄 ${n}건`);
   process.exit(0);
 }
 

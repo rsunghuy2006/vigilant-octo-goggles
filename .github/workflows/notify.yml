@@ -6,9 +6,10 @@ on:
     paths: [issues.json]
   workflow_dispatch:
     inputs:
-      test_email:
-        description: '시험 알림을 받을 계정 이메일'
-        required: true
+      test:
+        description: '알림을 켠 모든 기기에 시험 알림 보내기'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -35,4 +36,4 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           BEFORE: ${{ github.event.before }}
-          TEST_EMAIL: ${{ github.event.inputs.test_email }}
+          TEST: ${{ github.event.inputs.test }}
