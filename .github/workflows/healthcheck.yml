@@ -1,0 +1,57 @@
+name: 업데이트 점검
+
+# 매일 09:30(한국 시간)에 오늘 일간 호가 올라왔는지, 월요일에는 주간·전망 호도 확인합니다.
+# 빠졌으면 「자동 업데이트 누락」 이슈를 열고(→ Claude 예약 작업이 자동 재실행, 저장소 주인에게 GitHub 알림),
+# 다 올라와 있으면 열려 있던 누락 이슈를 닫습니다.
+on:
+  schedule:
+    - cron: '30 0 * * *'   # 09:30 한국 시간: 점검, 빠졌으면 이슈 열기(→ 자동 재실행)
+    - cron: '30 2 * * *'   # 11:30 한국 시간: 재실행 결과 확인, 해결됐으면 이슈 닫기
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 점검
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY' > missing.txt
+          import json, datetime as dt
+          kst = dt.datetime.utcnow() + dt.timedelta(hours=9)
+          today = kst.date()
+          ids = {i['id'] for i in json.load(open('issues.json', encoding='utf-8'))['issues']}
+          miss = []
+          if f'daily-{today:%Y-%m-%d}' not in ids:
+              miss.append('일간')
+          if today.weekday() == 0:
+              y, w, _ = (today - dt.timedelta(days=1)).isocalendar()
+              y2, w2, _ = today.isocalendar()
+              if f'weekly-{y}-W{w:02d}' not in ids or f'outlook-{y2}-W{w2:02d}' not in ids:
+                  miss.append('주간')
+          print(today.isoformat())
+          for m in miss: print(m)
+          PY
+          cat missing.txt
+          DAY=$(head -1 missing.txt)
+          OPEN=$(gh issue list --state open --search "자동 업데이트 누락 in:title" --json number,title --jq '.[] | "\(.number)\t\(.title)"')
+          for KIND in 일간 주간; do
+            TITLE="자동 업데이트 누락: $DAY $KIND"
+            if grep -qx "$KIND" missing.txt; then
+              if ! echo "$OPEN" | grep -qF "$TITLE"; then
+                gh issue create --title "$TITLE" --body "오늘($DAY) $KIND 업데이트가 사이트에 올라오지 않았어요. Claude 예약 작업을 자동으로 한 번 더 실행합니다. 다음 점검에서 올라온 것이 확인되면 이 이슈는 자동으로 닫혀요. 계속 열려 있으면 claude.ai/code/routines 에서 실행 기록을 확인해 주세요."
+              fi
+            fi
+          done
+          # 지금도 빠져 있는 오늘 항목이 아니면, 열린 누락 이슈는 해결된 것으로 보고 닫기
+          STILL=$(tail -n +2 missing.txt | sed "s/^/자동 업데이트 누락: $DAY /")
+          echo "$OPEN" | while IFS=$'\t' read -r NUM T; do
+            [ -z "$NUM" ] && continue
+            echo "$STILL" | grep -qxF "$T" || gh issue close "$NUM" --comment "업데이트가 확인되어 닫아요."
+          done
