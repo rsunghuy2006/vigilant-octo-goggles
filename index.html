@@ -163,7 +163,7 @@ import { firebaseConfig, vapidKey } from './firebase-config.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const safe=u=>/^https?:\/\//.test(u||'')?u:'';
 const TABS={daily:'일간',weekly:'주간',monthly:'월간',outlook:'전망',saved:'관심'};
 const GENERIC=/^(한국|국내|글로벌|해외|논문|연구|투자|비즈니스|규제|정책|단기|중기|확인|요약|팔로우업)/;
 let issues=[],keywords=[],tab='daily',sel={},kwSel='',loaded=false;
