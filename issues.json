@@ -1,6 +1,127 @@
 {
   "issues": [
     {
+      "id": "daily-2026-12-30",
+      "cat": "daily",
+      "key": "2026-12-30",
+      "label": "12월 30일 (수)",
+      "updated": "2026-12-30 09:30",
+      "cards": [
+        {
+          "cover": true,
+          "title": "오늘의 핵심",
+          "points": [
+            "식약처가 AI로 만든 가짜 의사가 나오는 부당광고 365건을 적발했다고 29일 보도됐어요",
+            "의료 AI를 건강보험에 정식 등재하는 방안을 두고 국회 토론회가 열렸어요",
+            "미국 Orlando Health가 AI 해킹 도구 공격으로 멈춘 시스템을 복구 중이에요",
+            "오늘은 24시간 안에 날짜가 확인된 소식이 적어, 확인된 소식만 담았어요"
+          ],
+          "source": "12월 20~29일 소식"
+        },
+        {
+          "id": "d1230-1",
+          "tags": [
+            "국내",
+            "정책",
+            "AI"
+          ],
+          "topics": [
+            "식약처",
+            "AI 가짜 의사",
+            "부당광고"
+          ],
+          "title": "식약처, AI가 만든 가짜 의사 광고 등 부당광고 365건 적발",
+          "summary": "서울신문은 29일 식약처가 AI로 만든 가짜 의사가 광고에 등장하는 사례까지 포함해 부당광고 365건을 적발했다고 전했어요. 식약처는 해당 광고의 접속 차단을 요청하고 행정처분을 예고했다고 해요.",
+          "points": [
+            "AI로 만든 가짜 전문가가 제품을 추천하는 광고는 올해 법령 개정으로 금지 근거가 마련됐어요",
+            "접속 차단 요청과 행정처분이 이어질 예정이에요",
+            "세부 건수 구성은 원문 기사에서 확인해 주세요"
+          ],
+          "why": "AI 생성 이미지·영상이 쉬워지면서 '의사가 추천한다'는 광고를 믿기 어려워졌어요. 건강 제품 광고를 볼 때는 출처와 전문가 실재 여부를 한 번 더 확인하는 게 좋아요.",
+          "followup": "올해 6월 식약처가 AI 가짜 의사를 앞세운 업체를 적발하고 12월에는 의료기기법 시행규칙 개정으로 AI 활용 허위광고 처분 기준을 만들었어요. 이번에는 대규모 단속 결과가 나왔어요.",
+          "links": [
+            {
+              "type": "기사",
+              "title": "AI가 만든 가짜 의사까지 광고에 등장…식약처, 부당광고 365건 적발 (서울신문)",
+              "url": "https://seoul.co.kr/news/society/health-medical/2026/12/29/20261229500125"
+            }
+          ],
+          "source": "서울신문"
+        },
+        {
+          "id": "d1230-2",
+          "tags": [
+            "국내",
+            "정책",
+            "디지털헬스"
+          ],
+          "topics": [
+            "의료 AI",
+            "건강보험 등재",
+            "수가"
+          ],
+          "title": "의료 AI 건강보험 정식 등재 논의…제품별 임상 가치·보상체계가 쟁점",
+          "summary": "의료기기산업협회와 국회의원들이 12월 28일 국회에서 '의료 AI의 건강보험 정식등재 방안' 토론회를 열었다고 알려졌어요. 메디포뉴스는 제품마다 임상 가치가 달라 그에 맞는 평가와 보상체계가 필요하다는 논의가 있었다고 전했어요.",
+          "points": [
+            "정부가 추진하는 성과 기반 의료 AI 보상체계는 내년 중반께 윤곽이 나올 전망이에요(12월 22일 보도)",
+            "혁신의료기술 47건 중 임상 연구가 진행 중인 것은 22건에 그친다는 NECA 지적이 있었어요(9월 기준)"
+          ],
+          "why": "의료 AI가 건강보험에 들어가면 병원이 쓸 유인이 커져요. 어떤 근거로 얼마를 보상할지가 국내 의료 AI 기업의 매출을 좌우할 수 있어요.",
+          "links": [
+            {
+              "type": "기사",
+              "title": "[메디포뉴스] 의료 AI 건강보험 정식 등재 논의…제품별 임상 가치·보상체계 쟁점",
+              "url": "https://www.medifonews.com/news/article.html?no=221697"
+            },
+            {
+              "type": "기사",
+              "title": "내년 중반 ‘의료AI 시범 수가·정식 수가’ 구체화 (데일리메디)",
+              "url": "https://dailymedi.com/news/news_view.php?wr_id=943162"
+            }
+          ],
+          "source": "메디포뉴스 · 데일리메디"
+        },
+        {
+          "id": "d1230-3",
+          "tags": [
+            "글로벌",
+            "AI",
+            "보안"
+          ],
+          "topics": [
+            "Orlando Health",
+            "Artex",
+            "의료 사이버보안"
+          ],
+          "title": "미국 Orlando Health, AI 해킹 도구 'Artex' 공격 뒤 시스템 복구 중",
+          "summary": "Orlando Health는 12월 20일 저녁 일부 IT 시스템을 내렸고, 26일 공격을 막아 냈다고 밝혔어요. 병원은 AI로 공격 단계를 자동화하는 도구 Artex가 쓰였다고 보고 있어요. 환자 포털(MyChart)이 일부 복구됐지만 서비스 일부는 아직 안 돼요.",
+          "points": [
+            "직원들은 종이 기록으로 일했고, 완전 복구에는 며칠에서 몇 주가 걸릴 수 있어요",
+            "해킹 경로와 환자·직원 정보 유출 여부는 공개되지 않았어요"
+          ],
+          "why": "AI가 취약점 탐색부터 침투까지 자동화하면 병원 시스템 공격이 더 빨라질 수 있어요. 진료가 멈추는 병원에는 AI 도입만큼 보안 대비도 중요해요.",
+          "links": [
+            {
+              "type": "기사",
+              "title": "Orlando Health confirms it defended against cyberattack (NY1)",
+              "url": "https://ny1.com/nyc/manhattan/news/2026/12/25/orlando-health-confirms-it-defended-against-cyberattack"
+            },
+            {
+              "type": "기사",
+              "title": "Orlando Health confirms AI-powered Artex cyberattack (BleepingComputer)",
+              "url": "https://bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack"
+            },
+            {
+              "type": "기사",
+              "title": "Orlando Health restores some patient portal services after cyberattack (FOX 35)",
+              "url": "https://fox35orlando.com/news/orlando-health-restores-some-patient-portal-services-after-cyberattack"
+            }
+          ],
+          "source": "NY1 · BleepingComputer · FOX 35"
+        }
+      ]
+    },
+    {
       "id": "daily-2026-12-29",
       "cat": "daily",
       "key": "2026-12-29",
