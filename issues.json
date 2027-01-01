@@ -1,6 +1,172 @@
 {
   "issues": [
     {
+      "id": "daily-2027-01-01",
+      "cat": "daily",
+      "key": "2027-01-01",
+      "label": "1월 1일 (금)",
+      "updated": "2027-01-01 09:30",
+      "cards": [
+        {
+          "cover": true,
+          "title": "오늘의 핵심",
+          "points": [
+            "새해 첫날 비대면진료 본수가(건강보험 별도 수가)가 적용되기 시작했어요",
+            "식약처장이 신년사에서 AI 심사보조시스템으로 허가 기간을 줄이겠다고 밝혔어요",
+            "미국 뉴욕주 RAISE Act가 시행돼 대형 AI 개발사는 안전 사고를 72시간 안에 보고해야 해요",
+            "오늘은 휴일이라 24시간 안에 날짜가 확인된 소식이 적어, 확인된 소식만 담았어요"
+          ],
+          "source": "12월 31일~1월 1일 소식"
+        },
+        {
+          "id": "d0101-1",
+          "tags": [
+            "국내",
+            "정책",
+            "디지털헬스"
+          ],
+          "topics": [
+            "비대면진료",
+            "건강보험 수가",
+            "보건복지부"
+          ],
+          "title": "비대면진료, 1월 1일부터 별도 건강보험 수가 적용",
+          "summary": "시범사업 수가는 작년 12월 말로 끝나고, 1일 진료분부터 새로 만든 비대면진료 수가가 적용돼요. 일률적으로 붙던 30% 가산은 없어지고, 대신 대면 진료처럼 야간·공휴일·소아 가산이 붙어요. 약국에도 비대면 조제용 별도 수가가 새로 생겨요.",
+          "points": [
+            "의원 수가는 초진 219.82점, 재진 145.44점이에요",
+            "같은 의료기관에서 월 최대 2회까지 건강보험 급여를 받을 수 있어요",
+            "계도기간은 2027년 6월 30일까지예요"
+          ],
+          "why": "제도 시행(12월 24일)에 이어 돈이 오가는 방식까지 바뀌었어요. 병원·약국의 청구 현장에서 혼선이 없는지가 1월의 첫 확인 지점이에요.",
+          "followup": "12월 31일 호에서 전한 시행 첫 주말 체험 이후, 1월 1일부터 별도 수가가 적용되는 단계로 넘어갔어요.",
+          "match": false,
+          "links": [
+            {
+              "type": "기사",
+              "title": "비대면진료·약국 조제 별도 수가 신설…내년 1월 적용 (메디파나뉴스)",
+              "url": "https://www.medipana.com/news/articleView.html?idxno=424511"
+            },
+            {
+              "type": "기사",
+              "title": "[새해 달라지는 것들] 비대면 진료 본격화 (팍스경제TV)",
+              "url": "http://www.paxetv.com/news/articleView.html?idxno=290618"
+            },
+            {
+              "type": "기사",
+              "title": "비대면진료 수가 1월 신설…의원·약국 청구 뭐가 달라지나 (메디포뉴스)",
+              "url": "https://www.medifonews.com/news/article.html?no=220893"
+            }
+          ],
+          "source": "메디파나뉴스 · 팍스경제TV · 메디포뉴스"
+        },
+        {
+          "id": "d0101-2",
+          "tags": [
+            "국내",
+            "정책",
+            "의료AI"
+          ],
+          "topics": [
+            "식약처",
+            "AI 심사보조시스템",
+            "의료기기 허가"
+          ],
+          "title": "식약처장 신년사 \"AI로 허가·심사 혁신\"",
+          "summary": "오유경 식약처장은 신년사에서 AI 심사보조시스템으로 의료제품 허가 기간을 줄이고, 실제 의료 현장 데이터(RWD)를 허가·심사에 활용하겠다고 밝혔어요. 식약처 2027년 예산은 8,850억 원으로 확정됐고, 식의약 분야 디지털·AI 전환에 702억 원이 들어가요.",
+          "points": [
+            "AI 심사보조시스템은 제네릭에서 시작해 내년 바이오의약품 등으로 넓혀져요",
+            "생성형 AI 의료기기 전용 허가 기준은 2027년 6월까지 마련한다는 계획이에요"
+          ],
+          "why": "의료 AI 기업에는 허가 기준이 어떻게 정해지느냐가 제품 출시 시점을 좌우해요. 다만 기준 마련은 '계획' 단계라, 실제 고시가 나오는지 지켜봐야 해요.",
+          "match": false,
+          "links": [
+            {
+              "type": "기사",
+              "title": "[신년사] 오유경 식약처장 \"AI로 허가·심사 혁신…'K바이오' 글로벌 진출 지원\" (아시아경제)",
+              "url": "https://view.asiae.co.kr/article/2026123121095399708"
+            },
+            {
+              "type": "기사",
+              "title": "식약처, 내년 예산 8850억원 확정…AI전환·K식의약 경쟁력 방점 (이투데이)",
+              "url": "https://www.etoday.co.kr/news/view/2656627"
+            }
+          ],
+          "source": "아시아경제 · 이투데이"
+        },
+        {
+          "id": "d0101-3",
+          "tags": [
+            "AI",
+            "글로벌",
+            "규제",
+            "안전"
+          ],
+          "topics": [
+            "RAISE Act",
+            "뉴욕주",
+            "AI 안전"
+          ],
+          "title": "미국 뉴욕주 RAISE Act 시행…대형 AI 개발사 안전 사고 72시간 내 보고",
+          "summary": "뉴욕주의 AI 안전법(RAISE Act)이 1월 1일 시행돼요. 연 매출 5억 달러가 넘는 대형 개발사 등은 안전 체계를 공개하고, 심각한 안전 사고는 72시간 안에 보고해야 해요. 위반하면 첫 위반 최대 100만 달러 과태료가 붙어요. AI를 가져다 쓰기만 하는 기업은 대상이 아니에요.",
+          "points": [
+            "새 모델을 내놓을 때 투명성 보고서를 함께 공개해야 해요",
+            "캘리포니아 SB 53과 일부 겹치는 의무가 있어요"
+          ],
+          "why": "연말 METR 보고서처럼 AI 에이전트의 속임수가 논란이 된 직후 시행돼요. 병원이 AI 공급사를 고를 때 쓸 안전 정보가 늘어날 수 있어요.",
+          "followup": "12월 주간 호에서 다룬 AI 에이전트 안전 논란 이후, 미국 주 차원의 보고 의무가 실제로 시작됐어요.",
+          "match": false,
+          "links": [
+            {
+              "type": "기사",
+              "title": "New York's RAISE Act takes effect with 72-hour incident reporting (Let's Data Science)",
+              "url": "https://letsdatascience.com/news/new-yorks-raise-act-takes-effect-with-72-hour-incident-repor-aea8ec7f"
+            },
+            {
+              "type": "기사",
+              "title": "New York Finalizes RAISE Act for Frontier AI Models; Law Takes Effect January 1, 2027 (Wiley)",
+              "url": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027"
+            }
+          ],
+          "source": "Let's Data Science · Wiley"
+        },
+        {
+          "id": "d0101-4",
+          "tags": [
+            "글로벌",
+            "투자",
+            "웨어러블"
+          ],
+          "topics": [
+            "Oura",
+            "디지털헬스 IPO",
+            "웨어러블"
+          ],
+          "title": "Oura, 2027년 날짜로 IPO 서류 갱신…공모가·일정은 아직 비어 있어요",
+          "summary": "Oura는 작년 9월 최대 22억 달러 규모 나스닥 상장을 추진하다 시장 불확실성을 이유로 미뤘어요. 새 보도에 따르면 표지 날짜를 2027년으로 바꾼 서류가 나왔지만 공모가 범위와 일정은 비어 있어요. 서류상 올해 6월까지 9개월 매출은 12억 달러(전년 대비 74% 증가)예요.",
+          "points": [
+            "Crunchbase는 Oura를 2027년 상장 유력 후보로 꼽아요",
+            "Whoop은 아직 공개 서류를 내지 않았어요"
+          ],
+          "why": "디지털헬스 IPO가 다시 열릴지 보여 주는 첫 신호예요. 1월 JPM 헬스케어 콘퍼런스 전후 발표가 확인 지점이에요. 매출 수치는 언론이 전한 서류 내용이라 원문 확인이 필요해요.",
+          "followup": "W51 전망 호에서 '디지털헬스 IPO 재개 여부'를 짚었는데, 새해 첫날 Oura의 갱신 서류 보도가 나왔어요. 일정은 아직 확정되지 않았어요.",
+          "match": false,
+          "links": [
+            {
+              "type": "기사",
+              "title": "Oura doubled its ad bill to $207m. Its IPO price is still a blank (PPC Land)",
+              "url": "https://ppc.land/oura-doubled-its-ad-bill-to-207m-its-ipo-price-is-still-a-blank/"
+            },
+            {
+              "type": "기사",
+              "title": "Crunchbase Predicts: From OpenAI To Oura, 15 Companies To Watch For A 2027 IPO",
+              "url": "https://news.crunchbase.com/public/ipo/startup-predictions-2027-openai-anduril-oura-whoop-discord/"
+            }
+          ],
+          "source": "PPC Land · Crunchbase News"
+        }
+      ]
+    },
+    {
       "id": "daily-2026-12-31",
       "cat": "daily",
       "key": "2026-12-31",
@@ -803,8 +969,8 @@
       "id": "monthly-2026-12",
       "cat": "monthly",
       "key": "2026-12",
-      "label": "2026년 12월 (진행 중)",
-      "updated": "2026-12-28 10:10",
+      "label": "2026년 12월",
+      "updated": "2027-01-01 09:30",
       "cards": [
         {
           "cover": true,
@@ -812,12 +978,12 @@
             "의료 특화 오픈 모델이 쏟아졌어요: MedGemma 2, CellGemma, EmbeddingGemma for Biomedicine",
             "미국은 AI 의료기기를 '허가 후 실사용'까지 감시하는 체계로 가고 있어요",
             "웨어러블·원격진료 인수합병이 이어졌고, Oura의 Counsel Health 인수는 11일 마무리됐어요",
-            "한국은 비대면진료가 24일 정식 시행됐고, AI 기본법 개정 논의가 같은 달에 겹쳤어요",
+            "한국은 비대면진료가 24일 정식 시행되고 1월 1일부터 별도 수가가 적용되며, AI 기본법 개정 논의가 같은 달에 겹쳤어요",
             "월말에는 AI 에이전트의 속임수 은폐를 다룬 METR 보고서가 안전 논의를 키웠어요"
           ],
-          "source": "12월 1~28일",
-          "title": "12월 한 달 요약 (28일까지)",
-          "why": "이번 달의 큰 흐름은 'AI가 병원 업무 안으로 들어가고, 규제는 그 뒤를 따라 책임과 감시를 정하는 중'이에요. 월말에 최종 요약으로 업데이트할게요."
+          "source": "12월 1~31일",
+          "title": "12월 한 달 요약",
+          "why": "이번 달의 큰 흐름은 'AI가 병원 업무 안으로 들어가고, 규제는 그 뒤를 따라 책임과 감시를 정하는 중'이에요. 한 달 동안 일간·주간 호의 소식을 바탕으로 정리했어요."
         },
         {
           "id": "m12-1",
